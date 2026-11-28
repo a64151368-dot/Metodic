@@ -1,0 +1,107 @@
+<!DOCTYPE html>
+<html lang="uk">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Curipod: урок, де відповідає кожен</title>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,600;0,700;1,600;1,700&family=Raleway:wght@400;500;600;700&family=Marck+Script&display=swap&subset=cyrillic" rel="stylesheet">
+<style>
+*,*::before,*::after{box-sizing:border-box;margin:0;padding:0}
+:root{--cream:#F2EDE4;--teal-dark:#2D6B5E;--teal:#4A9B8E;--teal-pale:#C8E6E2;--text:#2C3830;--text-mid:#4A5E54;--brown:#6B3A2A;--orange:#E9864A}
+body{font-family:'Raleway',sans-serif;min-height:100vh;background:var(--cream);color:var(--text);overflow-x:hidden}
+.bg{position:fixed;inset:0;z-index:0;pointer-events:none;background:
+ radial-gradient(ellipse 65% 55% at 8% 18%,rgba(210,175,135,.48) 0%,transparent 68%),
+ radial-gradient(ellipse 55% 65% at 92% 82%,rgba(170,215,205,.42) 0%,transparent 65%)}
+.page{position:relative;z-index:1;max-width:860px;margin:0 auto;padding:26px 18px 44px}
+.header{text-align:center;margin-bottom:18px}
+.pill{display:inline-block;padding:6px 14px;border-radius:99px;background:var(--teal-dark);color:#fff;font-weight:700;font-size:.82rem;letter-spacing:.06em;text-transform:uppercase}
+h1{font-family:'Marck Script',cursive;font-weight:400;font-size:clamp(2.3rem,6vw,3.5rem);line-height:1.15;margin:12px 0 8px;color:var(--brown);text-shadow:0 1px 0 rgba(255,255,255,.5),0 2px 6px rgba(107,58,42,.2)}
+.desc{max-width:680px;margin:0 auto;font-size:1.08rem;line-height:1.6;color:var(--text-mid);font-weight:500}
+.card{background:rgba(255,255,255,.72);border:1px solid rgba(45,107,94,.18);border-radius:20px;padding:18px 20px;margin-top:18px;box-shadow:0 12px 30px -20px rgba(45,107,94,.5)}
+h2{font-family:'Cormorant Garamond',serif;font-style:italic;font-weight:700;font-size:1.55rem;color:var(--teal-dark);margin-bottom:10px}
+.video{border-radius:16px;overflow:hidden;background:#241F4F;aspect-ratio:16/9;box-shadow:0 18px 36px -22px rgba(36,31,79,.7)}
+.video video{display:block;width:100%;height:100%}
+.meta{display:flex;flex-wrap:wrap;gap:8px;margin-top:10px;font-size:.88rem;color:var(--text-mid)}
+.meta span{background:var(--teal-pale);border-radius:99px;padding:4px 11px;font-weight:600}
+.steps{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}
+.step{background:#fff;border-radius:14px;padding:12px;border:1px solid rgba(45,107,94,.14)}
+.step b{display:inline-grid;place-items:center;width:30px;height:30px;border-radius:50%;background:var(--orange);color:#fff;font-weight:700;margin-bottom:6px}
+.step h3{font-size:1rem;margin-bottom:4px}
+.step p{font-size:.88rem;line-height:1.4;color:var(--text-mid)}
+.tech{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.tech button{all:unset;cursor:pointer;display:flex;gap:12px;align-items:flex-start;background:#fff;border-radius:14px;padding:12px 14px;border:1px solid rgba(45,107,94,.14);transition:transform .15s,box-shadow .15s}
+.tech button:hover,.tech button:focus-visible{transform:translateY(-2px);box-shadow:0 10px 22px -16px rgba(45,107,94,.8);outline:none}
+.tech .n{flex:0 0 auto;width:38px;height:38px;border-radius:11px;background:var(--teal-dark);color:#fff;display:grid;place-items:center;font-weight:700;font-size:1.05rem}
+.tech h3{font-size:1rem;margin-bottom:3px}
+.tech p{font-size:.86rem;line-height:1.4;color:var(--text-mid)}
+.tech .t{display:inline-block;margin-top:5px;font-size:.78rem;font-weight:700;color:var(--orange)}
+ul.ok{list-style:none;display:grid;gap:8px}
+ul.ok li{position:relative;padding-left:28px;line-height:1.5}
+ul.ok li::before{content:"";position:absolute;left:4px;top:.35em;width:12px;height:7px;border-left:3px solid var(--teal);border-bottom:3px solid var(--teal);transform:rotate(-45deg)}
+.tip{background:var(--teal-dark);color:#fff;border-radius:16px;padding:16px 18px;margin-top:18px;line-height:1.55}
+.tip b{color:#FFD7B8}
+.links{margin-top:14px;font-size:.92rem;color:var(--text-mid);text-align:center}
+.links a{color:var(--teal-dark);font-weight:700}
+@media(max-width:720px){.steps{grid-template-columns:1fr 1fr}.tech{grid-template-columns:1fr}}
+</style>
+</head>
+<body>
+<div class="bg"></div>
+<main class="page">
+  <header class="header">
+    <span class="pill">Апробація нового сервісу · травень 2026</span>
+    <h1>Curipod: урок, де відповідає кожен</h1>
+    <p class="desc">На дистанційних уроках математики й фізики я апробувала Curipod. Це інтерактивні слайди, на які учні відповідають зі свого телефона, а штучний інтелект одразу дає кожному відгук.</p>
+  </header>
+
+  <section class="card">
+    <h2>Відео з уроків (9 хв)</h2>
+    <div class="video">
+      <video id="v" controls preload="metadata" playsinline poster="curipod-oblozhka.jpg">
+        <source src="curipod-aprobatsiia.mp4" type="video/mp4">
+      </video>
+    </div>
+    <div class="meta"><span>Геометрія, 8 клас</span><span>Фізика, 7, 9, 10 класи</span><span>Онлайн, Zoom</span><span>Обличчя й прізвища учнів не показано</span></div>
+  </section>
+
+  <section class="card">
+    <h2>Як це працює</h2>
+    <div class="steps">
+      <div class="step"><b>1</b><h3>Вхід</h3><p>curi.live + пін-код або QR-код, без реєстрації</p></div>
+      <div class="step"><b>2</b><h3>Завдання</h3><p>малюнок, відповідь, голосування, задача</p></div>
+      <div class="step"><b>3</b><h3>Відповідь</h3><p>кожен учень зі свого телефона чи комп’ютера</p></div>
+      <div class="step"><b>4</b><h3>Відгук ШІ</h3><p>одразу: що вдалося, що поліпшити, запитання для роздуму</p></div>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Шість прийомів: натисніть, щоб перейти до фрагмента</h2>
+    <div class="tech">
+      <button type="button" data-t="25"><span class="n">1</span><span><h3>Креслення + відгук ШІ</h3><p>Учень креслить діагоналі паралелограма, ШІ оцінює за критеріями, учень читає відгук уголос.</p><span class="t">▶ 0:25 · геометрія, 8 кл.</span></span></button>
+      <button type="button" data-t="81"><span class="n">2</span><span><h3>Голосування з поясненням</h3><p>На якому малюнку паралелограм? Учні голосують і доводять вибір через властивості кутів.</p><span class="t">▶ 1:21 · геометрія, 8 кл.</span></span></button>
+      <button type="button" data-t="166"><span class="n">3</span><span><h3>«Таємнича місія»</h3><p>Чому монета тоне, а корабель ні? Чому провідник відхиляється? Гіпотеза учня, потім відгук ШІ з підказкою.</p><span class="t">▶ 2:46 · фізика, 7 і 9 кл.</span></span></button>
+      <button type="button" data-t="309"><span class="n">4</span><span><h3>Задачі з миттєвою перевіркою</h3><p>Сила Архімеда, сила Ампера: ШІ перевіряє формулу, підстановку, одиниці й відповідь.</p><span class="t">▶ 5:09 · фізика, 7 і 9 кл.</span></span></button>
+      <button type="button" data-t="399"><span class="n">5</span><span><h3>«Чи помічаєте помилку?»</h3><p>Учні аналізують хибний розв’язок і голосують за найкраще пояснення.</p><span class="t">▶ 6:39 · фізика, 7 кл.</span></span></button>
+      <button type="button" data-t="473"><span class="n">6</span><span><h3>«Прокачайся!»: рівні з трофеями</h3><p>Гра з рівнями: за правильну відповідь учень отримує трофей, а ШІ пояснює чому.</p><span class="t">▶ 7:53 · фізика, 10 кл.</span></span></button>
+    </div>
+  </section>
+
+  <section class="card">
+    <h2>Висновки апробації</h2>
+    <ul class="ok">
+      <li>Говорить кожен учень, навіть на дистанційному уроці: відповіді всіх видно одразу.</li>
+      <li>Відгук ШІ отримує кожен за секунди. Учні читають його вголос, і він стає частиною обговорення.</li>
+      <li>Видно мислення учня: малюнок, пояснення, вибір і його обґрунтування.</li>
+      <li>Помилка стає матеріалом для обговорення, а не приводом для страху.</li>
+    </ul>
+    <div class="tip"><b>Порада колегам:</b> почніть з одного готового шаблону, перевіряйте завдання й відгуки ШІ (він може помилятися) і просіть учнів читати відгук уголос. Голосування за найкраще пояснення добре підсумовує роботу.</div>
+  </section>
+
+  <p class="links">Сервіс: <a href="https://curipod.com" target="_blank" rel="noopener">curipod.com</a> · учні заходять на <b>curi.live</b> · <a href="https://a64151368-dot.github.io/Metodic/">← до навігатора «Методика»</a></p>
+</main>
+<script>
+document.querySelectorAll('.tech button').forEach(function(b){b.addEventListener('click',function(){var v=document.getElementById('v');try{v.currentTime=+b.dataset.t;v.play()}catch(e){}v.scrollIntoView({behavior:'smooth',block:'center'})})});
+</script>
+<script src="https://a64151368-dot.github.io/Website-27/kit.js" defer></script>
+</body>
+</html>
