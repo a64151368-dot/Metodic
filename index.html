@@ -7,7 +7,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@500;600;700&family=Marcellus&display=swap" rel="stylesheet">
-<title>Методика — інтерактивний навігатор</title>
+<title>Цифровий інструментарій — інтерактивний навігатор</title>
 <style>
 :root {
   --forest: #173f2d;
@@ -239,6 +239,16 @@ h1 {
 .heart-photo[hidden]{display:none}
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after { transition: none !important; animation: none !important; scroll-behavior: auto !important; }
+}
+
+/* Комп’ютер: усе поле з кульками вміщується в екран без прокрутки */
+@media (min-width:901px){
+  html,body{height:100%;overflow:hidden}
+  .page{height:100vh;min-height:0;padding-top:10px;padding-bottom:0}
+  .dashboard{height:calc(100vh - 20px);min-height:0;margin-top:0}
+  .bubble{width:clamp(128px,min(17vw,25vh),205px);padding:14px;font-size:clamp(1.05rem,min(1.9vw,2.8vh),1.85rem)}
+  .b5{bottom:1%}
+  .b3,.b8{bottom:3%}
 }
 </style>
 </head>
