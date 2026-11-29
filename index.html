@@ -189,13 +189,12 @@ h1 {
 .b2 { left: 1%; top: calc(37% + 1.2cm); }
 .b3 { left: 6%; bottom: calc(7% - 1.2cm); }
 .b4 { left: 29%; top: 1%; }
-.b5 { left: 38%; bottom: -5%; transform: translateX(-50%); }
-.b10 { left: 62%; bottom: -5%; transform: translateX(-50%); }
+.b5 { left: 50%; bottom: -5%; transform: translateX(-50%); }
 .b6 { right: 3%; top: calc(8% + 1.2cm); }
 .b7 { right: 1%; top: calc(37% + 1.2cm); }
 .b8 { right: 6%; bottom: calc(7% - 1.2cm); }
 .b9 { right: 29%; top: 1%; }
-.b5:hover, .b5:focus-visible, .b10:hover, .b10:focus-visible { transform: translateX(-50%) translateY(-5px) scale(1.045); }
+.b5:hover, .b5:focus-visible { transform: translateX(-50%) translateY(-5px) scale(1.045); }
 @media (max-width: 900px) {
   .page { padding: 16px 12px 28px; background-attachment: scroll; }
   .dashboard {
@@ -221,11 +220,13 @@ h1 {
     padding: clamp(14px, 2vw, 22px);
     font-size: clamp(1.15rem, 2vw, 1.45rem);
   }
+  .b5 { grid-column: 2; }
   .bubble:hover, .bubble:focus-visible { transform: translateY(-4px) scale(1.025) !important; }
 }
 @media (max-width: 560px) {
   .dashboard { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 12px; }
   .bubble { width: min(100%, 180px); padding: 11px; font-size: clamp(1rem, 3.2vw, 1.2rem); line-height: 1.02; }
+  .b5 { grid-column: 1 / -1; justify-self: center; }
   .bubble-label { animation-duration: 8s; }
 }
 @media (max-width: 360px) {
@@ -254,7 +255,6 @@ h1 {
     <a class="bubble b7" href="https://a64151368-dot.github.io/InTeractive/" target="_blank" rel="noopener noreferrer"><span class="dot"></span><span class="bubble-label">Інтерактивні вправи<small>формувальне оцінювання</small></span></a>
     <a class="bubble b8" href="https://a64151368-dot.github.io/Presentation/" target="_blank" rel="noopener noreferrer"><span class="dot"></span><span class="bubble-label">Презентації<small>візуалізація складних понять</small></span></a>
     <a class="bubble b9" href="https://a64151368-dot.github.io/intellect/" target="_blank" rel="noopener noreferrer"><span class="dot"></span><span class="bubble-label">Ментальна карта<small>систематизація знань</small></span></a>
-    <a class="bubble b10" href="curipod.html" target="_blank" rel="noopener noreferrer"><span class="dot"></span><span class="bubble-label">Curipod: відповідає кожен<small>відгук ШІ · апробація 2026</small></span></a>
 </nav>
 </main>
 <script>
